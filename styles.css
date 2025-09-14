@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap');
+:root {
+    --green: #00ff7f;
+    --dark-green: #008f4c;
+    --black: #0a0a0a;
+    --gray-dark: #121212;
+    --gray-light: #222;
+    --text-light: #e0ffe0;
+}
+#bg-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -100;
+    object-fit: cover;
+}
+.content-overlay {
+    position: relative;
+    background-color: rgba(10, 10, 10, 0.85);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+body {
+    margin: 0;
+    color: var(--text-light);
+    font-family: 'Roboto Slab', serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+header {
+    background: linear-gradient(90deg, rgba(0, 255, 127, 0.8), rgba(0, 143, 76, 0.8));
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,255,127,0.4);
+}
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.header-logo {
+    height: 70px;
+    width: auto;
+    filter: drop-shadow(0 0 5px rgba(0,255,127,0.6));
+}
+header h1 {
+    margin: 0;
+    font-size: 2.8rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px var(--green);
+}
+main {
+    max-width: 1100px;
+    margin: 2rem auto 4rem;
+    padding: 0 1rem;
+    flex: 1;
+}
+.milestone {
+    display: flex;
+    flex-wrap: wrap;
+    background-color: rgba(18, 18, 18, 0.9);
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 0 15px rgba(0,255,127,0.3);
+    overflow: hidden;
+    transition: all 0.5s ease;
+    backdrop-filter: blur(5px);
+}
+.milestone:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 25px var(--green);
+}
+.milestone.focused {
+    transform: scale(1.03);
+    box-shadow: 0 0 30px var(--green);
+    z-index: 10;
+    position: relative;
+}
+.milestone.blurred {
+    opacity: 0.4;
+    filter: blur(2px);
+    transform: scale(0.98);
+}
+.milestone img {
+    width: 280px;
+    height: 280px;
+    object-fit: contain;
+    background-color: var(--black);
+    flex-shrink: 0;
+}
+.content {
+    flex: 1 1 400px;
+    padding: 1.8rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.title-year {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 0.4rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    position: relative;
+    padding-right: 30px;
+}
+.title-year::after {
+    content: '+';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.8rem;
+    transition: transform 0.3s ease;
+}
+.title-year.expanded::after {
+    content: '-';
+}
+.details {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.5s ease;
+}
+.details.expanded {
+    max-height: 1000px;
+}
+.subtitle {
+    font-weight: 600;
+    margin-top: 1rem;
+    margin-bottom: 0.3rem;
+    color: var(--dark-green);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+}
+p {
+    margin: 0.3rem 0 0.8rem;
+    font-size: 1rem;
+    color: #c8facc;
+    text-align: justify;
+    text-justify: inter-word;
+}
+.details p {
+    text-align: justify;
+    text-justify: inter-word;
+}
+.focus-indicator {
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 0.9rem;
+    color: var(--dark-green);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.title-year.expanded .focus-indicator {
+    opacity: 1;
+}
+.exit-focus {
+    display: none;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background-color: var(--dark-green);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+.exit-focus:hover {
+    background-color: var(--green);
+}
+.exit-focus.visible {
+    display: block;
+}
+@media (max-width: 900px) {
+    header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .header-logo {
+        height: 60px;
+    }
+}
+@media (max-width: 720px) {
+    .header-content {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .header-logo {
+        height: 50px;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .milestone {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .milestone img {
+        width: 100%;
+        height: auto;
+        max-height: 300px;
+    }
+    
+    .content {
+        padding: 1rem 1rem 2rem;
+        text-align: center;
+    }
+    
+    .details p {
+        text-align: justify;
+        text-justify: inter-word;
+        hyphens: auto;
+    }
+}
+footer {
+    display: flex;                
+    flex-direction: column;       
+    align-items: center;          
+    justify-content: center;      
+    text-align: center;           
+    padding: 1rem;
+    color: var(--green);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--dark-green);
+    background-color: rgba(10, 10, 10, 0.7);
+  }
+  
